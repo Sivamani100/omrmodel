@@ -12,8 +12,28 @@
 <p id="ks" class="mu"></p><div id="kc" class="chips"></div><p><button class="pri" id="ksave">Save key &amp; start scanning</button></p></div></section>
 <section id="v2"><div class="card"><h2 id="ex">Scan a sheet</h2><p class="mu" id="exs"></p>
 <label>Student name / roll no (optional)</label><input id="lb" placeholder="e.g. 22IT10094">
-<p class="drop"><label class="btn pri" style="display:inline-block;margin:0;color:#fff">📷 Scan with camera<input id="fc" type="file" accept="image/*" capture="environment" class="hide"></label>
-&nbsp;<label class="btn" style="display:inline-block;margin:0;color:var(--tx)">🖼 Upload photos<input id="fu" type="file" accept="image/*" multiple class="hide"></label><br><span class="mu">Whole sheet in frame, upright, plain background, good light. Upside-down sheets are auto-corrected.</span></p>
+<div class="drop">
+  <div class="actions">
+    <button type="button" id="camBtn" class="pri">📷 Live Scanner</button>
+    <label class="btn">📱 Phone Camera<input id="fc" type="file" accept="image/*" capture="environment" class="hide"></label>
+    <label class="btn">🖼 Upload Photos<input id="fu" type="file" accept="image/*" multiple class="hide"></label>
+  </div>
+  <span class="mu">Keep all 4 sheet borders inside the frame. Low light, shadows, sideways &amp; upside-down sheets are enhanced automatically.</span>
+</div>
+<div id="camCard" class="cam-box hide">
+  <div id="camMsg" class="cam-msg">Align the whole sheet border inside the guide</div>
+  <div id="camWrap" class="cam-wrap">
+    <video id="camV" autoplay playsinline muted></video>
+    <canvas id="camO"></canvas>
+  </div>
+  <div class="cam-ctrl">
+    <button type="button" id="camSnap" class="pri">📸 Capture</button>
+    <label class="chk"><input type="checkbox" id="camAuto" checked> Auto-snap</label>
+    <button type="button" id="camTorch" class="hide">🔦 Flash</button>
+    <button type="button" id="camBoost">🌙 Low-Light Boost</button>
+    <button type="button" id="camClose">✕ Close</button>
+  </div>
+</div>
 <p id="st" class="mu"></p></div><div id="res"></div></section>
 <section id="v3"><div class="card"><h2>Scanned sheets</h2><div id="ls" class="list"></div>
 <p><button id="cp">Copy all as CSV</button> <button id="cl">Clear list</button></p><textarea id="csv" class="hide" readonly></textarea></div></section>
