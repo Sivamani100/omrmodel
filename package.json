@@ -1,0 +1,4 @@
+{ "name": "omr-grader", "version": "1.0.0", "private": true,
+  "description": "Browser OMR grader for the NRI 160-question sheet",
+  "scripts": { "start": "python3 -m http.server 8000", "test": "node tests/run.js" },
+  "devDependencies": { "jpeg-js": "^0.4.4", "pngjs": "^7.0.0" } }
